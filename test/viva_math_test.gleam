@@ -245,6 +245,19 @@ pub fn cusp_equilibria_bistable_test() {
   }
 }
 
+pub fn cusp_equilibria_asymmetric_roots_test() {
+  // (x + 2)(x - 0.5)(x - 1.5) = x³ - 3.25x + 1.5
+  let params = cusp.CuspParams(alpha: -3.25, beta: 1.5)
+  case cusp.equilibria(params) {
+    cusp.Bistable(lower, unstable, upper) -> {
+      lower |> is_close(-2.0, 1.0e-12) |> should.be_true
+      unstable |> is_close(0.5, 1.0e-12) |> should.be_true
+      upper |> is_close(1.5, 1.0e-12) |> should.be_true
+    }
+    cusp.Monostable(_) -> should.fail()
+  }
+}
+
 // ============================================================================
 // free_energy.gleam tests
 // ============================================================================

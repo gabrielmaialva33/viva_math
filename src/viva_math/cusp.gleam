@@ -233,19 +233,13 @@ fn trigonometric_roots(alpha: Float, beta: Float) -> List(Float) {
         Error(_) -> 0.0
       }
 
-      // cos_arg = (3q/2p) * sqrt(-3/p)
-      // Simplified: cos_arg = (3q) / (2p * sqrt((-p/3)^3))
+      // cos_arg = (3q/2p) * sqrt(-3/p) = -q / (2 * (-p/3)^(3/2))
       let neg_p_cubed = neg_p_over_3 *. neg_p_over_3 *. neg_p_over_3
       let cos_arg = case float.square_root(neg_p_cubed) {
         Ok(denom) -> {
           case denom == 0.0 {
             True -> 0.0
-            False -> {
-              let numerator = 3.0 *. q
-              let denominator = 2.0 *. p *. denom
-              let raw = numerator /. denominator
-              0.0 -. raw
-            }
+            False -> { 0.0 -. q } /. { 2.0 *. denom }
           }
         }
         Error(_) -> 0.0
