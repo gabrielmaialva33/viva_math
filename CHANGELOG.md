@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `free_energy` precision weighting uses the precision of the lower layer.
+
+### Fixed
+
+- Cusp roots for asymmetric parameters in the three-root region.
+- Small eigenvalues of 2x2 matrices, small exponential CDF values and Gaussian CDF tails no longer round to zero.
+- Overflow in sigmoid (values and reverse-mode gradients), single-element vector length and softmax with large negative logits.
+- `tdigest` keeps the minimum and maximum through compression.
+- Triangle scheduler is periodic for negative steps.
+- JavaScript benchmarks resolve their FFI imports.
+
 ## [1.2.103] - 2026-05-21
 
 Compatibility-pack release. Adds the handful of APIs that downstream

@@ -12,7 +12,7 @@ Friston 2010, Shannon 1948, …) — keep that contract.
 
 - Version: see `gleam.toml` and `pub const version` in `src/viva_math.gleam`
   (VIVA `X.Y.NNN` scheme — see "Versioning + release").
-- Tests: 553 (2026-11-01, Gleam 1.17.0 / OTP 28 — all passing, format clean).
+- Tests: 565 on Erlang and on JavaScript (2026-12-31, Gleam 1.20.0 / OTP 28).
 
 ## Build / test / dev commands
 
@@ -120,8 +120,8 @@ for user-facing API or behavior changes.
 
 ## CI
 
-`.github/workflows/`: `ci.yml` (matrix OTP 27.0 + 28.0, Gleam 1.16.0 —
-format check, build, test), `bench.yml`, `release.yml` (OTP 28 / Gleam 1.16,
+`.github/workflows/`: `ci.yml` (matrix OTP 27.0 + 28.0, Gleam 1.20.0 —
+format check, build, test), `bench.yml`, `release.yml` (OTP 28 / Gleam 1.20,
 publishes on tag).
 
 ## VIVA ecosystem context
