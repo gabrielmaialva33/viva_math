@@ -177,6 +177,33 @@ pub fn hierarchical_prediction_errors_zero_when_equal_test() {
   |> should.be_true
 }
 
+pub fn hierarchical_free_energy_uses_lower_layer_precision_test() {
+  let sensory =
+    free_energy.HierarchicalLayer(
+      mu: Vec3(0.0, 0.0, 0.0),
+      precision: 2.0,
+      prior_precision: 1.0,
+    )
+  let middle =
+    free_energy.HierarchicalLayer(
+      mu: Vec3(1.0, 0.0, 0.0),
+      precision: 5.0,
+      prior_precision: 1.0,
+    )
+  let top =
+    free_energy.HierarchicalLayer(
+      mu: Vec3(1.0, 0.0, 0.0),
+      precision: 7.0,
+      prior_precision: 1.0,
+    )
+  let h = free_energy.Hierarchical(layers: [sensory, middle, top])
+
+  // Errors are [1, 0]; F = 2 * 1² + 5 * 0² = 2.
+  free_energy.hierarchical_free_energy(h)
+  |> is_close(2.0, tight)
+  |> should.be_true
+}
+
 pub fn hierarchical_inference_stable_for_zero_error_test() {
   let layer =
     free_energy.HierarchicalLayer(

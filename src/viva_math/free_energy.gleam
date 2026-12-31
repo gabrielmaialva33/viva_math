@@ -603,14 +603,10 @@ fn errors_pairs(
 /// avoid exploding errors in deep networks.
 pub fn hierarchical_free_energy(h: Hierarchical) -> Float {
   let errors = hierarchical_errors(h)
-  let layers = case h.layers {
-    [_, ..rest] -> rest
-    [] -> []
-  }
-  list.zip(layers, errors)
+  list.zip(h.layers, errors)
   |> list.fold(0.0, fn(acc, pair) {
-    let #(upper, err) = pair
-    acc +. upper.precision *. vector.dot(err, err)
+    let #(lower, err) = pair
+    acc +. lower.precision *. vector.dot(err, err)
   })
 }
 
