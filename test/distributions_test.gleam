@@ -24,6 +24,13 @@ pub fn gaussian_closed_form_values_test() {
   |> should.equal(distributions.Gaussian(mean: 0.0, stddev: 1.0))
 }
 
+pub fn gaussian_cdf_preserves_negative_tail_test() {
+  let g = distributions.standard_normal()
+  distributions.gaussian_cdf(g, -8.0)
+  |> is_close(6.220_960_574_271_785e-16, 1.0e-27)
+  |> should.be_true
+}
+
 pub fn gaussian_sample_is_finite_test() {
   let #(x, _) =
     distributions.gaussian_sample(

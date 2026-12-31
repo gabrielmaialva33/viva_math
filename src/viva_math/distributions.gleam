@@ -46,8 +46,7 @@ pub fn gaussian_log_pdf(g: Gaussian, x: Float) -> Float {
 
 /// Cumulative distribution F(x; μ, σ) = ½ · (1 + erf((x - μ)/(σ√2))).
 pub fn gaussian_cdf(g: Gaussian, x: Float) -> Float {
-  0.5
-  *. { 1.0 +. scalar.erf({ x -. g.mean } /. { g.stddev *. constants.sqrt_2 }) }
+  0.5 *. scalar.erfc(0.0 -. { x -. g.mean } /. { g.stddev *. constants.sqrt_2 })
 }
 
 /// Sample from a Gaussian.
