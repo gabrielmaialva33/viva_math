@@ -33,6 +33,12 @@ jobs:
       - name: Run ODE benchmark
         run: gleam run -m viva_math/bench_ode > ode_results.txt
 
+      - name: Run precision benchmark (JavaScript)
+        run: gleam run --target javascript -m viva_math/bench_precision > precision_js_results.txt
+
+      - name: Run ODE benchmark (JavaScript)
+        run: gleam run --target javascript -m viva_math/bench_ode > ode_js_results.txt
+
       - name: Upload benchmark results
         uses: actions/upload-artifact@v4
         with:
@@ -40,4 +46,6 @@ jobs:
           path: |
             precision_results.txt
             ode_results.txt
+            precision_js_results.txt
+            ode_js_results.txt
           if-no-files-found: error
