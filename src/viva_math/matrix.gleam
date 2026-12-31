@@ -278,7 +278,22 @@ pub fn mat2_eigenvalues(m: Mat2) -> Result(#(Float, Float), Nil) {
     True -> Error(Nil)
     False -> {
       let s = scalar.sqrt(discriminant)
-      Ok(#({ tr +. s } /. 2.0, { tr -. s } /. 2.0))
+      // Avoid cancellation in the smaller root: q is the root with the
+      // larger magnitude, and the other root follows from their product.
+      let q = case tr >=. 0.0 {
+        True -> { tr +. s } /. 2.0
+        False -> { tr -. s } /. 2.0
+      }
+      case q == 0.0 {
+        True -> Ok(#({ tr +. s } /. 2.0, { tr -. s } /. 2.0))
+        False -> {
+          let other = det /. q
+          case tr >=. 0.0 {
+            True -> Ok(#(q, other))
+            False -> Ok(#(other, q))
+          }
+        }
+      }
     }
   }
 }

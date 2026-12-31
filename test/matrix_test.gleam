@@ -1,5 +1,7 @@
 import gleeunit/should
-import test_support.{is_close, is_close_list, is_close_vec3, loose, tight}
+import test_support.{
+  is_close, is_close_list, is_close_rel, is_close_vec3, loose, tight,
+}
 import viva_math/constants
 import viva_math/matrix
 import viva_math/vector.{Vec3}
@@ -30,6 +32,13 @@ pub fn mat2_inverse_rotation_and_eigenvalues_test() {
   let assert Ok(eigs) = matrix.mat2_eigenvalues(matrix.Mat2(2.0, 0.0, 0.0, 5.0))
   eigs.0 |> is_close(5.0, tight) |> should.be_true
   eigs.1 |> is_close(2.0, tight) |> should.be_true
+}
+
+pub fn mat2_eigenvalues_preserve_small_root_test() {
+  let assert Ok(eigs) =
+    matrix.mat2_eigenvalues(matrix.Mat2(1.0e20, 0.0, 0.0, 1.0))
+  eigs.0 |> is_close_rel(1.0e20, 1.0e-15) |> should.be_true
+  eigs.1 |> is_close(1.0, tight) |> should.be_true
 }
 
 pub fn mat3_zero_identity_add_sub_scale_test() {
