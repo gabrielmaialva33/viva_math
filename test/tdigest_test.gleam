@@ -61,6 +61,14 @@ pub fn td_min_max_test() {
   is_close(mx, 5.0, 1.0e-12) |> should.be_true
 }
 
+pub fn td_compression_preserves_extreme_samples_test() {
+  let d = td.insert_all(td.with_compression(1.0), range_floats(1, 1000, []))
+  let assert Ok(mn) = td.min(d)
+  let assert Ok(mx) = td.max(d)
+  is_close(mn, 1.0, 1.0e-12) |> should.be_true
+  is_close(mx, 1000.0, 1.0e-12) |> should.be_true
+}
+
 pub fn td_quantile_zero_returns_min_test() {
   let d = td.insert_all(td.new(), [3.0, 1.0, 5.0])
   let assert Ok(q0) = td.quantile(d, 0.0)

@@ -266,7 +266,12 @@ fn compress_walk(
       let combined_weight = current.weight +. next.weight
       let q_end = { current_q_start *. total +. combined_weight } /. total
       let allowed = max_weight_for_quantile(q_end, delta, total)
-      case combined_weight <=. allowed {
+      let can_merge = case current_q_start == 0.0, rest {
+        True, _ -> False
+        _, [] -> False
+        _, _ -> combined_weight <=. allowed
+      }
+      case can_merge {
         True -> {
           let new_mean =
             { current.mean *. current.weight +. next.mean *. next.weight }
