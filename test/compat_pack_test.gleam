@@ -4,7 +4,7 @@
 //// where possible.
 
 import gleeunit/should
-import test_support.{is_close, is_close_list, machine, tight}
+import test_support.{is_close, is_close_list, is_close_rel, machine, tight}
 import viva_math/precision
 import viva_math/statistics
 import viva_math/vecn
@@ -17,6 +17,12 @@ pub fn vecn_euclidean_distance_pythagorean_test() {
   // (3, 4) is the Pythagorean triple; distance to origin = 5 exactly.
   let assert Ok(d) = vecn.euclidean_distance([3.0, 4.0], [0.0, 0.0])
   is_close(d, 5.0, machine) |> should.be_true
+}
+
+pub fn vecn_length_singleton_avoids_overflow_test() {
+  vecn.length([1.0e200])
+  |> is_close_rel(1.0e200, 1.0e-15)
+  |> should.be_true
 }
 
 pub fn vecn_euclidean_distance_self_zero_test() {

@@ -70,7 +70,7 @@ pub fn length_squared(v: VecN) -> Float {
 pub fn length(v: VecN) -> Float {
   case v {
     [] -> 0.0
-    [x] -> scalar.safe_sqrt(x *. x)
+    [x] -> float.absolute_value(x)
     [a, b, ..rest] -> length_hypot(rest, scalar.hypot(a, b))
   }
 }
