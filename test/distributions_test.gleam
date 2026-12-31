@@ -33,6 +33,13 @@ pub fn gaussian_sample_is_finite_test() {
   should.be_true(is_finite(x))
 }
 
+pub fn exponential_cdf_preserves_small_probability_test() {
+  let e = distributions.Exponential(rate: 2.0)
+  distributions.exponential_cdf(e, 1.0e-16)
+  |> is_close(1.999_999_999_999_999_8e-16, 1.0e-30)
+  |> should.be_true
+}
+
 pub fn laplace_pdf_peak_and_sample_test() {
   let l = distributions.Laplace(location: 0.0, scale: 2.0)
   distributions.laplace_pdf(l, 0.0)

@@ -107,7 +107,7 @@ pub fn exponential_pdf(e: Exponential, x: Float) -> Float {
 pub fn exponential_cdf(e: Exponential, x: Float) -> Float {
   case x <. 0.0 {
     True -> 0.0
-    False -> 1.0 -. scalar.exp(0.0 -. e.rate *. x)
+    False -> 0.0 -. scalar.expm1(0.0 -. e.rate *. x)
   }
 }
 
