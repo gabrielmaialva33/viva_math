@@ -616,7 +616,7 @@ pub fn hierarchical_free_energy(h: Hierarchical) -> Float {
 
 /// Meta-prediction error: prediction error of the prediction error.
 ///
-/// Meta-PCN (Lin et al. ICLR 2026) shows that minimising "PEs of PEs"
+/// Meta-PCN (Ha et al. ICLR 2026) shows that minimising "PEs of PEs"
 /// linearises the otherwise non-linear PCN equilibrium dynamics, yielding
 /// dramatically more stable inference at depth.
 ///
