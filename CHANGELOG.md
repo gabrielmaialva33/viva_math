@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- JavaScript: `random` is now a port of Erlang's default generator (exsss with ziggurat normals), so a seed gives the
+  same stream on both targets. Streams of earlier JavaScript versions change. In 1.28 million draws compared bit by
+  bit, one normal differed, in its last bit (`Math.log` against the C library).
+- JavaScript: `random.jump` advances the stream; it used to return the same seed.
+
 ## [1.2.104] - 2026-12-31
 
 ### Changed

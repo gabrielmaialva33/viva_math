@@ -4,6 +4,10 @@
 //// **opaque and immutable**: every sampling function returns a new seed,
 //// allowing fully reproducible deterministic streams without process state.
 ////
+//// On JavaScript the default algorithm is a port of the same generator, so a
+//// seed gives the same stream on both targets. The other algorithms are not
+//// ported: there, `with_algo` always uses the default one.
+////
 //// The default algorithm is `exsss` (Xorshift116** with StarStar scrambler,
 //// period 2¹¹⁶-1, 58-bit output). For longer streams or jump-ahead, use
 //// `with_algo(Exro928ss, seed)`.
@@ -34,7 +38,7 @@ import gleam/list
 
 /// Opaque immutable PRNG state.
 ///
-/// Internally an Erlang `:rand` state tuple. Pass through sampling functions;
+/// Internally an Erlang `:rand` state tuple, or four integers on JavaScript. Pass through sampling functions;
 /// never mutate.
 pub type Seed
 
