@@ -6,6 +6,7 @@ import gleeunit/should
 import test_support.{is_close}
 import viva_math/ou
 import viva_math/random
+import viva_math/scalar
 import viva_math/vector.{Vec3}
 
 pub fn ou_mean_at_initial_test() {
@@ -103,4 +104,36 @@ pub fn ou_mean_at_composes_over_time_test() {
   let once = ou.mean_at(params, x0, t1 +. t2)
   let twice = ou.mean_at(params, ou.mean_at(params, x0, t1), t2)
   should.be_true(is_close(once, twice, 1.0e-12))
+}
+
+// Regression: the stochastic term of `step` must be `σ·sqrt((1−e^(−2θdt))/(2θ))·Z`.
+// The deterministic tests above only exercise `sigma = 0.0`, so a wrong variance
+// coefficient (e.g. dividing by θ instead of 2θ) would go unnoticed. `random` is
+// seeded, so the Z drawn by `step` is reproducible and the whole step is exact.
+pub fn ou_step_variance_term_test() {
+  let params = ou.OUParams1D(theta: 0.5, mu: 1.0, sigma: 0.2)
+  let x = 0.3
+  let dt = 0.7
+  let seed = random.from_int(99)
+
+  // Same Z that `step` will draw internally.
+  let #(z, _) = random.standard_normal(seed)
+  let var_term =
+    { 0.0 -. scalar.expm1(0.0 -. 2.0 *. 0.5 *. dt) } /. { 2.0 *. 0.5 }
+  let expected = {
+    ou.mean_at(params, x, dt)
+    +. {
+      0.2
+      *. {
+        case scalar.square_root(var_term) {
+          Ok(s) -> s
+          Error(_) -> 0.0
+        }
+      }
+      *. z
+    }
+  }
+
+  let #(actual, _) = ou.step(params, x, dt, seed)
+  should.be_true(is_close(actual, expected, 1.0e-12))
 }
