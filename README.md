@@ -9,7 +9,7 @@
 [![PAD](https://img.shields.io/badge/PAD-Mehrabian_1996-7C3AED?style=for-the-badge)](https://en.wikipedia.org/wiki/PAD_emotional_state_model)
 [![Tests](https://img.shields.io/badge/tests-565_passing-00875A?style=for-the-badge)](./test)
 [![Targets](https://img.shields.io/badge/targets-Erlang_%2B_JS-4B275F?style=for-the-badge)](./gleam.toml)
-[![Version](https://img.shields.io/badge/version-1.2.104-CD5C5C?style=for-the-badge)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.105-CD5C5C?style=for-the-badge)](./CHANGELOG.md)
 [![Docs](https://img.shields.io/badge/docs-hexdocs-7C3AED?style=for-the-badge)](https://hexdocs.pm/viva_math)
 [![License](https://img.shields.io/badge/license-MIT-228B22?style=for-the-badge)](./LICENSE)
 

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.105] - 2026-12-31
+
 ### Changed
 
 - JavaScript: `random` is now a port of Erlang's default generator (exsss with ziggurat normals), so a seed gives the
