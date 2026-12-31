@@ -464,6 +464,14 @@ pub fn precision_triangle_period_test() {
   should.be_true(approx(scheduler.triangle(5, 10), 1.0, ultra))
 }
 
+pub fn precision_triangle_negative_step_period_test() {
+  should.be_true(approx(
+    scheduler.triangle(-1, 10),
+    scheduler.triangle(9, 10),
+    ultra,
+  ))
+}
+
 // ============================================================================
 // ODE - high-order accuracy verification
 // ============================================================================

@@ -10,6 +10,7 @@
 //// sensible value rather than erroring. This makes them safe inside hot
 //// training loops.
 
+import gleam/float
 import viva_math/constants
 import viva_math/scalar
 
@@ -285,5 +286,5 @@ fn int_max(a: Int, b: Int) -> Int {
 }
 
 fn float_floor_div(a: Float, b: Float) -> Float {
-  trunc_to_int(a /. b) |> int_to_float
+  float.floor(a /. b)
 }
