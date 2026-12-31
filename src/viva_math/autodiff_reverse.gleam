@@ -47,6 +47,7 @@
 
 import gleam/dict.{type Dict}
 import gleam/list
+import viva_math/scalar
 
 // ============================================================================
 // Tape and node representation
@@ -182,7 +183,7 @@ pub fn tanh(tape: Tape, a: NodeId) -> #(NodeId, Tape) {
 /// `z = σ(a)`. Local: `∂z/∂a = σ(a)·(1 − σ(a)) = z·(1 − z)`.
 pub fn sigmoid(tape: Tape, a: NodeId) -> #(NodeId, Tape) {
   let v = value(tape, a)
-  let s = 1.0 /. { 1.0 +. exp_f(0.0 -. v) }
+  let s = scalar.sigmoid(v)
   push(tape, s, Sigmoid(a))
 }
 
@@ -275,7 +276,7 @@ fn propagate(
     }
     Sigmoid(a) -> {
       let v = value(tape, a)
-      let s = 1.0 /. { 1.0 +. exp_f(0.0 -. v) }
+      let s = scalar.sigmoid(v)
       bump(grads, a, g *. s *. { 1.0 -. s })
     }
     Pow(a, n) -> {

@@ -79,6 +79,12 @@ pub fn rev_sigmoid_derivative_test() {
   is_close(g, s *. { 1.0 -. s }, 1.0e-12) |> should.be_true
 }
 
+pub fn rev_sigmoid_large_negative_does_not_overflow_test() {
+  d_of(-1000.0, rev.sigmoid)
+  |> is_close(0.0, 1.0e-300)
+  |> should.be_true
+}
+
 // ============================================================================
 // Cross-mode consistency: forward AD === reverse AD on scalar→scalar
 // ============================================================================

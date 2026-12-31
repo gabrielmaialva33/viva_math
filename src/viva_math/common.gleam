@@ -95,8 +95,7 @@ pub fn inverse_lerp(a: Float, b: Float, value: Float) -> Result(Float, Nil) {
 /// sigmoid(-100.0, 1.0) // -> ~0.0
 /// ```
 pub fn sigmoid(x: Float, k: Float) -> Float {
-  let neg_kx = 0.0 -. { k *. x }
-  1.0 /. { 1.0 +. scalar.exp(neg_kx) }
+  scalar.sigmoid(k *. x)
 }
 
 /// Standard sigmoid with k=1.

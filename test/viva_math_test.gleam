@@ -90,6 +90,12 @@ pub fn sigmoid_extremes_test() {
   should.be_true(high >. 0.999)
 }
 
+pub fn sigmoid_large_negative_does_not_overflow_test() {
+  common.sigmoid(-1000.0, 1.0)
+  |> is_close(scalar.sigmoid(-1000.0), 1.0e-300)
+  |> should.be_true
+}
+
 pub fn softmax_test() {
   // Equal inputs should give equal outputs
   let assert Ok(result) = common.softmax([1.0, 1.0])
