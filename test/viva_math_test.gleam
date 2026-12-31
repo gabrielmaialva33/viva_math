@@ -110,6 +110,17 @@ pub fn softmax_sum_to_one_test() {
   should.be_true(is_close(sum, 1.0, 1.0e-12))
 }
 
+pub fn softmax_large_negative_inputs_test() {
+  let assert Ok(result) = common.softmax([-1000.0, -1000.0])
+  case result {
+    [a, b] -> {
+      a |> is_close(0.5, 1.0e-12) |> should.be_true
+      b |> is_close(0.5, 1.0e-12) |> should.be_true
+    }
+    _ -> should.fail()
+  }
+}
+
 pub fn safe_div_test() {
   common.safe_div(10.0, 2.0, 0.0)
   |> should.equal(5.0)

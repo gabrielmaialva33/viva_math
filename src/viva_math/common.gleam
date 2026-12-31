@@ -118,9 +118,9 @@ pub fn sigmoid_standard(x: Float) -> Float {
 pub fn softmax(values: List(Float)) -> Result(List(Float), Nil) {
   case values {
     [] -> Error(Nil)
-    _ -> {
+    [first, ..rest] -> {
       // Find max for numerical stability
-      let max_val = list.fold(values, 0.0, float.max)
+      let max_val = list.fold(rest, first, float.max)
 
       // Compute exp(x - max) for stability
       let exps = list.map(values, fn(x) { scalar.exp(x -. max_val) })
