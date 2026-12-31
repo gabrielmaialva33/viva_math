@@ -31,8 +31,11 @@ jobs:
       - name: Verify formatting
         run: gleam format --check src test
 
-      - name: Run tests
+      - name: Run Erlang tests
         run: gleam test
+
+      - name: Run JavaScript tests
+        run: gleam test --target javascript
 
       - name: Publish to Hex
         if: ${{ env.HEX_API_KEY != '' }}
