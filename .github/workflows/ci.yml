@@ -19,16 +19,19 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Erlang/OTP and Gleam
         uses: erlef/setup-beam@v1
         with:
           otp-version: ${{ matrix.otp-version }}
-          gleam-version: "1.16.0"
+          gleam-version: "1.20.0"
 
       - name: Download dependencies
         run: gleam deps download
+
+      - name: Check security advisories
+        run: gleam audit
 
       - name: Check formatting
         run: gleam format --check src test
